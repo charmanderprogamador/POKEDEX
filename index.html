@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pokédex universitaria: conoce 50 Pokémon destacados de la primera generación.">
+  <title>Pokédex Kanto | Primera generación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pokédex Kanto, inicio">
+      <span class="brand-ball"><span></span></span>
+      <span>POKÉ<span>DEX</span></span>
+    </a>
+    <nav><a href="#catalogo">Pokémon</a><a href="#acerca">Acerca del proyecto</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ENCICLOPEDIA DIGITAL · GENERACIÓN I</span>
+        <h1>Explora la región<br><span>de Kanto.</span></h1>
+        <p>Descubre 57 de los Pokémon más reconocidos de la primera generación. Busca, filtra y conoce sus tipos.</p>
+        <a class="primary-btn" href="#catalogo">Ver Pokédex <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="">
+        <span class="hero-number">#025</span>
+      </div>
+      <div class="hero-bottom"><span>151 Pokémon originales</span><span>57 destacados en esta página</span></div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <div><span class="eyebrow dark">EL CATÁLOGO</span><h2>Pokémon destacados</h2></div>
+        <p id="result-count">50 Pokémon encontrados</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Buscar por nombre o número..." autocomplete="off"></label>
+        <select id="type-filter" aria-label="Filtrar por tipo">
+          <option value="all">Todos los tipos</option>
+          <option>Agua</option><option>Fuego</option><option>Planta</option><option>Eléctrico</option>
+          <option>Normal</option><option>Volador</option><option>Bicho</option><option>Veneno</option>
+          <option>Psíquico</option><option>Roca</option><option>Tierra</option><option>Lucha</option>
+          <option>Hielo</option><option>Fantasma</option><option>Dragón</option>
+        </select>
+        <button id="favorites-toggle" class="filter-btn" type="button">♡ Favoritos</button>
+      </div>
+      <div class="pokemon-grid" id="pokemon-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>No encontramos Pokémon con esos criterios. Prueba otra búsqueda.</div>
+    </section>
+
+    <section class="about" id="acerca">
+      <div class="about-icon">◉</div>
+      <div><span class="eyebrow">SOBRE ESTE PROYECTO</span><h2>Un viaje por la primera generación.</h2>
+      <p>Esta Pokédex reúne 50 Pokémon emblemáticos de Kanto, la región presentada en los primeros videojuegos de Pokémon. La información está organizada para facilitar su consulta y exploración.</p></div>
+      <div class="about-stat"><strong>57</strong><span>Pokémon incluidos</span></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-ball"><span></span></span><span>POKÉ<span>DEX</span></span></a><p>Proyecto académico · Pokémon es una marca de sus respectivos propietarios.</p><a href="#catalogo">Volver arriba ↑</a></footer>
+
+  <dialog id="pokemon-modal">
+    <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+    <div id="modal-content"></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
